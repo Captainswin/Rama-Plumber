@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rama Plumber | Professional Plumbing Services Lucknow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ============================================================
+       EASY CUSTOMIZATION — Edit these variables to rebrand quickly
+       ============================================================ */
+    :root {
+      --primary: #047857;
+      --primary-dark: #065f46;
+      --primary-light: #d1fae5;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --text-dark: #0f172a;
+      --text-mid: #334155;
+      --text-light: #64748b;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(4,120,87,0.10);
+      --shadow-lg: 0 12px 48px rgba(4,120,87,0.18);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',sans-serif; color:var(--text-dark); background:var(--white); overflow-x:hidden; }
+    a { text-decoration:none; color:inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:999;
+      background:rgba(255,255,255,0.97); backdrop-filter:blur(12px);
+      box-shadow:0 1px 24px rgba(0,0,0,0.08);
+      padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:68px;
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; }
+    .logo-icon {
+      width:42px; height:42px; border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:flex; align-items:center; justify-content:center; color:#fff; font-size:20px;
+    }
+    .logo-text { font-weight:800; font-size:1.15rem; color:var(--primary); }
+    .logo-sub { font-size:0.7rem; color:var(--text-light); font-weight:500; }
+    .nav-links { display:flex; align-items:center; gap:28px; }
+    .nav-links a { font-weight:500; color:var(--text-mid); font-size:0.9rem; transition:color .2s; }
+    .nav-links a:hover { color:var(--primary); }
+    .nav-cta {
+      background:var(--primary); color:#fff; padding:10px 22px;
+      border-radius:50px; font-weight:700; font-size:0.85rem; transition:all .2s;
+    }
+    .nav-cta:hover { background:var(--primary-dark); transform:translateY(-1px); }
+    .hamburger { display:none; font-size:1.5rem; cursor:pointer; color:var(--primary); }
+    .mobile-menu {
+      display:none; position:fixed; top:68px; left:0; right:0;
+      background:#fff; padding:20px 5%; flex-direction:column; gap:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.1); z-index:998;
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-weight:600; color:var(--text-mid); padding:8px 0; border-bottom:1px solid #f1f5f9; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height:100vh;
+      background: linear-gradient(135deg,#052e16 0%,#047857 60%,#059669 100%);
+      display:flex; align-items:center;
+      padding:100px 5% 60px; position:relative; overflow:hidden;
+    }
+    .hero-pattern {
+      position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h40v40H0V0zm40 40h40v40H40V40z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-glow {
+      position:absolute; right:-5%; top:5%;
+      width:500px; height:500px; border-radius:50%;
+      background:radial-gradient(circle,rgba(245,158,11,0.18) 0%,transparent 70%);
+    }
+    .hero-content { position:relative; z-index:2; max-width:600px; }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
+      padding:7px 18px; border-radius:50px; color:#fff;
+      font-size:0.8rem; font-weight:600; margin-bottom:24px;
+    }
+    .hero-badge i { color:var(--accent); }
+    .hero h1 { font-size:clamp(2.2rem,5vw,3.8rem); font-weight:900; color:#fff; line-height:1.1; margin-bottom:20px; }
+    .hero h1 span { color:var(--accent); }
+    .hero p { font-size:1.05rem; color:rgba(255,255,255,0.82); line-height:1.7; margin-bottom:36px; max-width:500px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary {
+      background:var(--accent); color:#fff; padding:15px 32px; border-radius:50px;
+      font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px;
+      transition:all .3s; box-shadow:0 8px 24px rgba(245,158,11,0.4);
+    }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-outline {
+      background:transparent; color:#fff; padding:15px 32px; border-radius:50px;
+      font-weight:600; font-size:0.95rem; border:2px solid rgba(255,255,255,0.35);
+      display:inline-flex; align-items:center; gap:8px; transition:all .3s;
+    }
+    .btn-outline:hover { background:rgba(255,255,255,0.1); }
+    .hero-stats { display:flex; gap:32px; margin-top:48px; flex-wrap:wrap; }
+    .stat .num { font-size:1.9rem; font-weight:900; color:var(--accent); }
+    .stat .label { font-size:0.75rem; color:rgba(255,255,255,0.65); font-weight:500; }
+
+    /* ── FLOATING CARD ── */
+    .hero-card {
+      position:absolute; right:5%; top:50%; transform:translateY(-50%);
+      background:#fff; border-radius:24px; padding:28px;
+      box-shadow:0 24px 64px rgba(0,0,0,0.25); max-width:300px; width:100%; z-index:2;
+    }
+    .hero-card h3 { font-size:1rem; font-weight:700; margin-bottom:16px; }
+    .service-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #f1f5f9; }
+    .service-item:last-of-type { border:none; }
+    .svc-icon {
+      width:38px; height:38px; border-radius:10px; background:#d1fae5; color:var(--primary);
+      display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+    }
+    .service-item span { font-size:0.85rem; font-weight:600; color:var(--text-mid); }
+    .available-badge {
+      display:flex; align-items:center; gap:8px; background:#ecfdf5;
+      border-radius:10px; padding:10px 14px; margin-top:14px;
+    }
+    .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; animation:pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+    .available-badge span { font-size:0.8rem; font-weight:600; color:#166534; }
+
+    /* ── SECTION COMMON ── */
+    section { padding:80px 5%; }
+    .section-tag {
+      display:inline-flex; align-items:center; gap:8px; background:var(--primary-light);
+      color:var(--primary); padding:6px 16px; border-radius:50px; font-size:0.78rem;
+      font-weight:700; margin-bottom:14px; text-transform:uppercase; letter-spacing:.5px;
+    }
+    .section-title { font-size:clamp(1.7rem,3.5vw,2.5rem); font-weight:800; color:var(--text-dark); margin-bottom:12px; line-height:1.2; }
+    .section-sub { font-size:1rem; color:var(--text-light); max-width:560px; line-height:1.7; }
+    .center { text-align:center; }
+    .center .section-sub { margin:0 auto; }
+
+    /* ── SERVICES ── */
+    .services-bg { background:var(--bg-light); }
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin-top:48px; }
+    .service-card {
+      background:#fff; border-radius:var(--radius); padding:28px;
+      box-shadow:var(--shadow); transition:all .3s; border:2px solid transparent;
+    }
+    .service-card:hover { border-color:var(--primary); transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .s-icon {
+      width:60px; height:60px; border-radius:16px;
+      background:linear-gradient(135deg,var(--primary),#059669);
+      display:flex; align-items:center; justify-content:center; color:#fff; font-size:26px; margin-bottom:20px;
+    }
+    .service-card h3 { font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+    .service-card p { font-size:0.87rem; color:var(--text-light); line-height:1.65; }
+    .s-tag { display:inline-block; margin-top:14px; background:var(--primary-light); color:var(--primary); padding:4px 12px; border-radius:50px; font-size:0.72rem; font-weight:700; }
+
+    /* ── WHY US ── */
+    .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; margin-top:48px; }
+    .why-visual {
+      background:linear-gradient(135deg,var(--primary),#059669);
+      border-radius:24px; padding:40px; color:#fff; position:relative; overflow:hidden;
+    }
+    .why-visual::after { content:''; position:absolute; right:-40px; bottom:-40px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.08); }
+    .why-visual h3 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+    .why-visual p { opacity:.8; font-size:.9rem; margin-bottom:28px; }
+    .g-item { display:flex; align-items:center; gap:12px; font-size:.9rem; font-weight:600; margin-bottom:14px; }
+    .g-item i { color:var(--accent); font-size:18px; }
+    .why-points { display:flex; flex-direction:column; gap:20px; }
+    .why-point {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:20px; background:#fff; border-radius:14px;
+      box-shadow:0 2px 12px rgba(0,0,0,0.06); transition:all .3s;
+    }
+    .why-point:hover { box-shadow:var(--shadow); transform:translateX(4px); }
+    .wp-icon {
+      width:48px; height:48px; border-radius:12px; background:var(--primary-light);
+      color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+    }
+    .why-point h4 { font-size:.95rem; font-weight:700; margin-bottom:4px; }
+    .why-point p { font-size:.83rem; color:var(--text-light); line-height:1.6; }
+
+    /* ── PROCESS ── */
+    .process-bg { background:linear-gradient(135deg,#052e16,#047857); }
+    .process-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0; margin-top:56px; position:relative; }
+    .process-grid::before { content:''; position:absolute; top:36px; left:10%; right:10%; height:2px; background:rgba(255,255,255,0.15); z-index:0; }
+    .process-step { text-align:center; padding:0 20px; position:relative; z-index:1; }
+    .step-num {
+      width:72px; height:72px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),#f97316);
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-size:1.4rem; font-weight:900;
+      margin:0 auto 20px; box-shadow:0 8px 24px rgba(245,158,11,0.4);
+    }
+    .process-step h4 { color:#fff; font-size:.95rem; font-weight:700; margin-bottom:8px; }
+    .process-step p { color:rgba(255,255,255,0.65); font-size:.82rem; line-height:1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-bg { background:var(--bg-light); }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:48px; }
+    .testi-card { background:#fff; border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); position:relative; }
+    .testi-card::before { content:'"'; font-size:80px; color:var(--primary-light); position:absolute; top:10px; left:20px; font-family:serif; line-height:1; }
+    .testi-stars { color:#f59e0b; font-size:14px; margin-bottom:14px; }
+    .testi-card p { font-size:.88rem; color:var(--text-mid); line-height:1.7; position:relative; z-index:1; margin-bottom:20px; }
+    .testi-author { display:flex; align-items:center; gap:12px; }
+    .author-avatar {
+      width:44px; height:44px; border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:1rem;
+    }
+    .author-name { font-weight:700; font-size:.88rem; }
+    .author-loc { font-size:.75rem; color:var(--text-light); }
+
+    /* ── CTA ── */
+    .cta-section { background:linear-gradient(135deg,var(--accent),#f97316); padding:64px 5%; text-align:center; }
+    .cta-section h2 { font-size:clamp(1.6rem,3vw,2.4rem); font-weight:900; color:#fff; margin-bottom:12px; }
+    .cta-section p { color:rgba(255,255,255,0.85); font-size:1rem; margin-bottom:32px; }
+    .btn-white {
+      background:#fff; color:var(--accent); padding:15px 36px; border-radius:50px;
+      font-weight:800; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px;
+      transition:all .3s; box-shadow:0 8px 24px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.2); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:48px; margin-top:48px; align-items:start; }
+    .contact-info { display:flex; flex-direction:column; gap:20px; }
+    .contact-item { display:flex; gap:16px; align-items:flex-start; padding:20px; background:var(--bg-light); border-radius:14px; }
+    .ci-icon { width:48px; height:48px; border-radius:12px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .ci-label { font-size:.75rem; color:var(--text-light); font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+    .ci-val { font-size:.95rem; font-weight:700; }
+    .contact-form { background:var(--bg-light); border-radius:24px; padding:36px; }
+    .contact-form h3 { font-size:1.3rem; font-weight:800; margin-bottom:24px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-size:.8rem; font-weight:700; color:var(--text-mid); margin-bottom:8px; text-transform:uppercase; letter-spacing:.4px; }
+    .form-group input,.form-group select,.form-group textarea {
+      width:100%; padding:13px 16px; border:2px solid #e2e8f0; border-radius:10px;
+      font-family:inherit; font-size:.9rem; color:var(--text-dark); background:#fff;
+      transition:border-color .2s; outline:none;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--primary); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .form-submit {
+      width:100%; padding:15px; border:none; border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),#059669);
+      color:#fff; font-size:1rem; font-weight:700; cursor:pointer; transition:all .3s; font-family:inherit;
+    }
+    .form-submit:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(4,120,87,0.4); }
+
+    /* ── FOOTER ── */
+    footer { background:#052e16; color:#fff; padding:56px 5% 24px; }
+    .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+    .footer-brand p { color:rgba(255,255,255,0.55); font-size:.85rem; line-height:1.7; margin:10px 0 20px; }
+    .footer-name { font-size:1.2rem; font-weight:800; color:#fff; }
+    .social-links { display:flex; gap:10px; }
+    .social-link { width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,0.08); color:#fff; display:flex; align-items:center; justify-content:center; transition:all .2s; font-size:15px; }
+    .social-link:hover { background:var(--accent); }
+    .footer-col h4 { font-weight:700; font-size:.9rem; margin-bottom:16px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul li a { color:rgba(255,255,255,0.55); font-size:.85rem; transition:color .2s; }
+    .footer-col ul li a:hover { color:var(--accent); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-bottom p { color:rgba(255,255,255,0.4); font-size:.8rem; }
+
+    /* ── WhatsApp ── */
+    .whatsapp-btn {
+      position:fixed; bottom:24px; right:24px; z-index:9999;
+      width:58px; height:58px; border-radius:50%; background:#25d366; color:#fff;
+      display:flex; align-items:center; justify-content:center; font-size:28px;
+      box-shadow:0 8px 24px rgba(37,211,102,0.5); transition:all .3s;
+      animation:float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .whatsapp-btn:hover { transform:scale(1.1); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      .hero-card { display:none; }
+      .why-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .process-grid::before { display:none; }
+    }
+    @media(max-width:640px) {
+      .nav-links,.nav-cta { display:none; }
+      .hamburger { display:block; }
+      section { padding:60px 5%; }
+      .hero { padding:90px 5% 60px; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-tools"></i></div>
+    <div>
+      <div class="logo-text">Rama Plumber</div>
+      <div class="logo-sub">Professional Plumbing Services</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#process">How It Works</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:+919999999992" class="nav-cta"><i class="fas fa-phone"></i> Call Now</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#why-us" onclick="toggleMenu()">Why Us</a>
+  <a href="#process" onclick="toggleMenu()">How It Works</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+919999999992"><i class="fas fa-phone"></i> Call Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-medal"></i> Lucknow's Reliable Plumbing Expert</div>
+    <h1>Your Trusted <span>Plumbing</span> Partner in Lucknow</h1>
+    <p>Professional plumbing solutions delivered with speed, skill, and a smile. Rama Plumber — where quality meets affordability, every single time.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> Book a Service</a>
+      <a href="tel:+919999999992" class="btn-outline"><i class="fas fa-phone-alt"></i> Emergency Call</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">800+</div><div class="label">Jobs Completed</div></div>
+      <div class="stat"><div class="num">8+</div><div class="label">Years of Service</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">Emergency Ready</div></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>🔧 Services Available</h3>
+    <div class="service-item"><div class="svc-icon"><i class="fas fa-faucet"></i></div><span>Pipe Repair & Installation</span></div>
+    <div class="service-item"><div class="svc-icon"><i class="fas fa-bath"></i></div><span>Bathroom Fitting</span></div>
+    <div class="service-item"><div class="svc-icon"><i class="fas fa-water"></i></div><span>Water Tank Work</span></div>
+    <div class="service-item"><div class="svc-icon"><i class="fas fa-fire"></i></div><span>Geyser Installation</span></div>
+    <div class="available-badge">
+      <div class="dot"></div>
+      <span>Currently Available — Call Now!</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="center">
+    <div class="section-tag"><i class="fas fa-wrench"></i> Our Services</div>
+    <h2 class="section-title">Everything Plumbing, Done Right</h2>
+    <p class="section-sub">Rama Plumber offers a full range of plumbing services for homes and commercial spaces in Lucknow with guaranteed quality work.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-faucet"></i></div>
+      <h3>Pipe Repair & Fitting</h3>
+      <p>Expert repair and installation of all types of water pipes — PVC, CPVC, GI pipes — with durable and leak-proof joints.</p>
+      <span class="s-tag">⚡ Quick Service</span>
+    </div>
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-bath"></i></div>
+      <h3>Bathroom Fitting</h3>
+      <p>Complete bathroom installation including western and Indian toilets, wash basins, showers, and all sanitary fittings.</p>
+      <span class="s-tag">🏠 Residential</span>
+    </div>
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-fire"></i></div>
+      <h3>Geyser Installation</h3>
+      <p>Safe and professional installation and repair of all brands of geysers and water heaters at your home or office.</p>
+      <span class="s-tag">🔥 Certified</span>
+    </div>
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-water"></i></div>
+      <h3>Water Tank Service</h3>
+      <p>Installation, cleaning, and maintenance of overhead tanks, underground sumps, and water pump systems.</p>
+      <span class="s-tag">💧 Guaranteed</span>
+    </div>
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-building"></i></div>
+      <h3>Commercial Services</h3>
+      <p>Large-scale plumbing for offices, hotels, schools, hospitals, and commercial buildings across Lucknow.</p>
+      <span class="s-tag">🏢 B2B Ready</span>
+    </div>
+    <div class="service-card">
+      <div class="s-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <h3>Emergency Repairs</h3>
+      <p>Burst pipes, major leaks, clogged drains — our emergency team responds anytime, day or night, within 60 minutes.</p>
+      <span class="s-tag">🚨 24/7</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="section-tag"><i class="fas fa-shield-alt"></i> Why Choose Rama Plumber</div>
+  <h2 class="section-title">Quality, Trust & Speed — Every Time</h2>
+  <div class="why-grid">
+    <div class="why-visual">
+      <h3>The Rama Plumber Promise</h3>
+      <p>We stand behind every job we do with our iron-clad quality guarantee.</p>
+      <div>
+        <div class="g-item"><i class="fas fa-check-circle"></i> Fully transparent, no hidden charges</div>
+        <div class="g-item"><i class="fas fa-check-circle"></i> Experienced & verified plumbers</div>
+        <div class="g-item"><i class="fas fa-check-circle"></i> 6-month service warranty</div>
+        <div class="g-item"><i class="fas fa-check-circle"></i> Premium quality materials only</div>
+        <div class="g-item"><i class="fas fa-check-circle"></i> Clean worksite, zero mess guaranteed</div>
+      </div>
+    </div>
+    <div class="why-points">
+      <div class="why-point">
+        <div class="wp-icon"><i class="fas fa-bolt"></i></div>
+        <div><h4>Fastest Response in Lucknow</h4><p>Emergency or not, we reach you within 60 minutes, fully equipped with all tools and materials needed.</p></div>
+      </div>
+      <div class="why-point">
+        <div class="wp-icon"><i class="fas fa-rupee-sign"></i></div>
+        <div><h4>Honest & Affordable Pricing</h4><p>Get a detailed quote upfront. No surprises, no hidden fees. Just fair pricing for quality work.</p></div>
+      </div>
+      <div class="why-point">
+        <div class="wp-icon"><i class="fas fa-certificate"></i></div>
+        <div><h4>Skilled & Trained Professionals</h4><p>All our plumbers are technically trained with extensive hands-on experience across all types of plumbing work.</p></div>
+      </div>
+      <div class="why-point">
+        <div class="wp-icon"><i class="fas fa-thumbs-up"></i></div>
+        <div><h4>800+ Happy Customers</h4><p>From Gomti Nagar to Alambagh, hundreds of satisfied customers trust Rama Plumber for all their plumbing needs.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-bg" id="process">
+  <div class="center">
+    <div class="section-tag" style="background:rgba(255,255,255,0.15);color:#fff;"><i class="fas fa-list-ol"></i> Simple Process</div>
+    <h2 class="section-title" style="color:#fff;">Get Service in 4 Easy Steps</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7);">We make it super simple to get your plumbing problems solved — fast and hassle-free.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h4>Contact Us</h4>
+      <p>Call, WhatsApp, or fill the form on our website to tell us your plumbing issue.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h4>Free Estimate</h4>
+      <p>We provide a transparent, no-obligation quote so you know exactly what to expect.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h4>We Arrive Fast</h4>
+      <p>Our skilled plumber reaches your location quickly with all tools and materials ready.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h4>Job Done! ✅</h4>
+      <p>Work completed to perfection. We clean up and leave only when you're fully satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="center">
+    <div class="section-tag"><i class="fas fa-star"></i> Customer Reviews</div>
+    <h2 class="section-title">Trusted by Lucknow Families</h2>
+    <p class="section-sub">Don't just take our word for it — here's what our customers say.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>Rama bhai ne mere kitchen ka poora pipe system change kar diya. Kaam itna saaf tha ki believe nahi hua. Time se aaye, sab theek kar ke gaye. Bahut achhi service!</p>
+      <div class="testi-author">
+        <div class="author-avatar">P</div>
+        <div><div class="author-name">Priya Sharma</div><div class="author-loc">Gomti Nagar, Lucknow</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>Emergency mein raat ko pipe phoot gaya tha. Rama Plumber ne 45 minute mein aa ke theek kar diya. Bahut reliable service. Highly recommended for any emergency!</p>
+      <div class="testi-author">
+        <div class="author-avatar">M</div>
+        <div><div class="author-name">Mohit Verma</div><div class="author-loc">Indira Nagar, Lucknow</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p>Mere office ki poori plumbing Rama Plumber ne ki. Budget mein kaam hua aur quality bhi top class. Will definitely call again for any future plumbing needs.</p>
+      <div class="testi-author">
+        <div class="author-avatar">V</div>
+        <div><div class="author-name">Vikram Singh</div><div class="author-loc">Hazratganj, Lucknow</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Need a Plumber Right Now? We're Ready!</h2>
+  <p>24/7 emergency services across all areas of Lucknow. Fast, reliable, affordable.</p>
+  <a href="tel:+919999999992" class="btn-white"><i class="fas fa-phone"></i> +91 99999 99992</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag"><i class="fas fa-headset"></i> Get In Touch</div>
+  <h2 class="section-title">Book a Service Today</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="ci-icon"><i class="fas fa-phone"></i></div>
+        <div><div class="ci-label">Phone / WhatsApp</div><div class="ci-val">+91 99999 99992</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><div class="ci-label">Service Area</div><div class="ci-val">All of Lucknow, Uttar Pradesh</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon"><i class="fas fa-clock"></i></div>
+        <div><div class="ci-label">Availability</div><div class="ci-val">24 Hours, 7 Days a Week</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon"><i class="fas fa-gift"></i></div>
+        <div><div class="ci-label">Special Offer</div><div class="ci-val">FREE Inspection — Limited Time!</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>📝 Request a Service</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Your full name"/></div>
+        <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+      </div>
+      <div class="form-group">
+        <label>Type of Service</label>
+        <select>
+          <option>Choose a service...</option>
+          <option>Pipe Repair / Leak Fix</option>
+          <option>Bathroom Installation</option>
+          <option>Geyser Installation / Repair</option>
+          <option>Water Tank Service</option>
+          <option>Commercial Plumbing</option>
+          <option>Emergency Repair</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Your Location (Lucknow)</label><input type="text" placeholder="Colony / Mohalla name"/></div>
+      <div class="form-group"><label>Problem Description</label><textarea placeholder="Describe your plumbing issue..."></textarea></div>
+      <button class="form-submit">✅ Submit Request — We'll Respond in 15 Minutes</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-name">Rama Plumber</div>
+      <p>Professional plumbing services for homes and businesses in Lucknow. Quality work, honest pricing, and guaranteed satisfaction every time.</p>
+      <div class="social-links">
+        <a class="social-link" href="#"><i class="fab fa-whatsapp"></i></a>
+        <a class="social-link" href="#"><i class="fab fa-facebook-f"></i></a>
+        <a class="social-link" href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Pipe Repair & Fitting</a></li>
+        <li><a href="#">Bathroom Installation</a></li>
+        <li><a href="#">Geyser Service</a></li>
+        <li><a href="#">Water Tank Work</a></li>
+        <li><a href="#">Commercial Plumbing</a></li>
+        <li><a href="#">Emergency Repairs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Lucknow, UP</a></li>
+        <li><a href="tel:+919999999992">📞 +91 99999 99992</a></li>
+        <li><a href="#">⏰ Available 24/7</a></li>
+        <li><a href="#">💬 WhatsApp Chat</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Rama Plumber. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.3);">Serving all areas of Lucknow, Uttar Pradesh</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999992" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+  document.addEventListener('click',function(e){
+    const m=document.getElementById('mobileMenu'),h=document.querySelector('.hamburger');
+    if(!m.contains(e.target)&&!h.contains(e.target)) m.classList.remove('open');
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+</script>
+</body>
+</html>
